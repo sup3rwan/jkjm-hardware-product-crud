@@ -1,0 +1,27 @@
+
+{
+  "services": {
+    "client": {
+      "root": "client",
+      "framework": "vite"
+    },
+    "app": {
+      "root": ".",
+      "framework": "express"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "app"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "client"
+      }
+    }
+  ]
+}

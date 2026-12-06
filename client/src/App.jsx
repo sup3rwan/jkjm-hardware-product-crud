@@ -3,7 +3,9 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API = "http://localhost:5000";
+const API = import.meta.env.DEV
+  ? "http://localhost:5000"
+  : "";
 
 function App() {
   const [products, setProducts] = useState([]);
